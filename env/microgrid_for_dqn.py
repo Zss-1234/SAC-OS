@@ -17,8 +17,8 @@ def dis_to_con(discrete_action, low, high, bins):  # 离散动作转回连续的
     action_lowbound = low  # 连续动作的最小值
     action_upbound = high  # 连续动作的最大值
     return action_lowbound + (discrete_action /
-                              (bins)) * (action_upbound -
-                                         action_lowbound)
+                              (bins - 1)) * (action_upbound -
+                                             action_lowbound)
 
 def divide_dataset(dataset, r=None):
     if r is None:
