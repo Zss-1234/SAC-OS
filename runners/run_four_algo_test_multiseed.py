@@ -31,9 +31,19 @@ import matplotlib.pyplot as plt
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALGOS = ["sac", "ddpg", "td3", "dqn"]
+PLOT_ALGOS = ["ddpg", "td3", "sac", "dqn"]
 LABELS = {"sac": "SAC-OS", "ddpg": "DDPG", "td3": "TD3", "dqn": "DQN"}
 COLORS = {"sac": "#2ca02c", "ddpg": "#1f77b4",
           "td3": "#ff7f0e", "dqn": "#800080"}
+
+plt.rcParams.update({
+    "font.family": "serif",
+    "font.serif": ["Times New Roman", "DejaVu Serif"],
+    "font.size": 18,
+    "axes.linewidth": 1.5,
+    "xtick.labelsize": 16,
+    "ytick.labelsize": 16,
+})
 
 
 def _safe(tag):
@@ -72,7 +82,7 @@ def load_daily(out_dir, algo, seed, tag_prefix="multiseed"):
 
 def plot_metric(daily, metric, ylabel, out_path, smooth_window=31):
     fig, ax = plt.subplots(figsize=(7.2, 4.8), dpi=300)
-    for algo in ALGOS:
+    for algo in PLOT_ALGOS:
         curves = []
         for seed in sorted(daily[algo].keys()):
             y = daily[algo][seed][metric].to_numpy(dtype=float)
@@ -82,13 +92,13 @@ def plot_metric(daily, metric, ylabel, out_path, smooth_window=31):
         mean = m.mean(axis=0)
         ax.plot(np.arange(len(mean)), mean,
                 color=COLORS[algo], linewidth=2.4, label=LABELS[algo])
-    ax.set_xlabel("Test day", fontsize=12)
-    ax.set_ylabel(ylabel, fontsize=12)
+    ax.set_xlabel("Test day", fontsize=20)
+    ax.set_ylabel(ylabel, fontsize=20)
     ax.set_title(f"Test-set {ylabel.lower()} ({smooth_window}-day moving average)",
-                 fontsize=12)
-    ax.tick_params(labelsize=9)
+                 fontsize=20)
+    ax.tick_params(labelsize=16)
     ax.grid(alpha=0.2)
-    ax.legend(fontsize=9, framealpha=0.95)
+    ax.legend(fontsize=15, framealpha=0.95)
     ax.margins(x=0.01)
     plt.tight_layout()
     plt.savefig(out_path, bbox_inches="tight", facecolor="white")
@@ -103,8 +113,9 @@ def plot_three(daily, out_path, smooth_window=31):
     ]
     fig, axes = plt.subplots(3, 1, figsize=(7.5, 8.5),
                              dpi=300, sharex=True)
-    for ax, (metric, ylabel) in zip(axes, specs):
-        for algo in ALGOS:
+    legend_locs = ["upper right", "lower left", "upper right"]
+    for ax, (metric, ylabel), legend_loc in zip(axes, specs, legend_locs):
+        for algo in PLOT_ALGOS:
             curves = []
             for seed in sorted(daily[algo].keys()):
                 y = daily[algo][seed][metric].to_numpy(dtype=float)
@@ -113,16 +124,13 @@ def plot_three(daily, out_path, smooth_window=31):
             m = np.vstack([c[:n] for c in curves])
             ax.plot(np.arange(len(m.mean(axis=0))), m.mean(axis=0),
                     color=COLORS[algo], linewidth=2.3, label=LABELS[algo])
-        ax.set_ylabel(ylabel, fontsize=11)
-        ax.tick_params(labelsize=9)
+        ax.set_ylabel(ylabel, fontsize=20)
+        ax.tick_params(labelsize=16)
         ax.grid(alpha=0.2)
-        ax.legend(fontsize=8, framealpha=0.95)
+        ax.legend(fontsize=15, framealpha=0.95, loc=legend_loc)
         ax.margins(x=0.01)
-    axes[-1].set_xlabel("Test day", fontsize=11)
-    axes[0].set_title(
-        f"Held-out test-set curves ({smooth_window}-day moving average)",
-        fontsize=12)
-    plt.tight_layout()
+    axes[-1].set_xlabel("Test day", fontsize=20)
+    plt.tight_layout(h_pad=2.0)
     plt.savefig(out_path, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
