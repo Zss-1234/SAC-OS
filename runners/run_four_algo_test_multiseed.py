@@ -111,7 +111,7 @@ def plot_three(daily, out_path, smooth_window=31):
         ("cost", "Operational cost"),
         ("trade_abs", "Sum of absolute traded power"),
     ]
-    fig, axes = plt.subplots(3, 1, figsize=(7.5, 8.5),
+    fig, axes = plt.subplots(3, 1, figsize=(7.5, 9.0),
                              dpi=300, sharex=True)
     legend_locs = ["upper right", "lower left", "upper right"]
     for ax, (metric, ylabel), legend_loc in zip(axes, specs, legend_locs):
@@ -130,7 +130,7 @@ def plot_three(daily, out_path, smooth_window=31):
         ax.legend(fontsize=15, framealpha=0.95, loc=legend_loc)
         ax.margins(x=0.01)
     axes[-1].set_xlabel("Test day", fontsize=20)
-    plt.tight_layout(h_pad=2.0)
+    plt.tight_layout(h_pad=3.5)
     plt.savefig(out_path, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
