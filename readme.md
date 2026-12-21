@@ -74,9 +74,12 @@ python runners/evaluate_test.py
 python runners/plot_multiseed_dir.py
 python runners/plot_safety_training_pairs.py
 python runners/measure_inference_latency.py
+python runners/plot_day_dispatch.py
 python runners/dg_output_stats.py
 python runners/evaluate_cost_breakdown.py
 ```
+
+`plot_day_dispatch.py` uses the SAC-OS seed-0 checkpoint and defaults to test-set day 58 (2021-02-28). It writes `results_day_dispatch/fig7_day_dispatch.png` and `results_day_dispatch/day_dispatch_hourly.csv`.
 
 `evaluate_cost_breakdown.py` requires an algorithm and a model tag; check its `--help` output for the current argument names.
 
