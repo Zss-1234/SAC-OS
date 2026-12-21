@@ -6,7 +6,7 @@ UCI 原始家庭用电（分钟级）-> 小时级负荷 CSV
 规则:
     1) 缺失 <= 3 小时: 按时间线性插值
     2) 缺失 >  3 小时: 整天剔除（避免插值造出假曲线）
-    3) 不做量级放大（SCALE=1.0，与论文数据同量级）
+    3) 本脚本不做量级放大；load/PV/WT 的 ×50 在 data/merge_grib.py 中统一施加
 
 在 data/ 目录下运行:
     python build_load_dataset.py
@@ -21,7 +21,6 @@ import pandas as pd
 BASE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.environ.get("UCI_LOAD_RAW", os.path.join(BASE, "raw", "household_power_consumption.txt"))
 OUT_PATH = os.path.join(BASE, "processed", "load_hourly_2007_2009.csv")
-SCALE = 1.0           # 1.0 = 与论文一致，不放大
 MAX_GAP_HOURS = 3     # 超过这个长度的缺口，整天剔除
 # =============================================
 
@@ -109,15 +108,10 @@ def main():
     cnt = pd.Series(1, index=hourly.index).groupby(hourly.index.normalize()).sum()
     assert (cnt == 24).all(), "存在不足 24 小时的天"
 
-    raw_mean, raw_max = hourly.mean(), hourly.max()
-    hourly = hourly * SCALE
-
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     hourly.rename("load_kw").to_csv(OUT_PATH, index_label="datetime")
     print(f"      已写出 {OUT_PATH}")
-    print(f"      原始: mean={raw_mean:.4f}  max={raw_max:.4f} kW")
-    print(f"      输出: mean={hourly.mean():.4f}  max={hourly.max():.4f} kW"
-          f"  (x{SCALE:g})")
+    print(f"      mean={hourly.mean():.4f}  max={hourly.max():.4f} kW")
 
 
 if __name__ == "__main__":
