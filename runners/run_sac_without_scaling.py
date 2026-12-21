@@ -2,7 +2,7 @@
 """
 消融实验B：SAC without OS（去掉安全运行模块，不使用越界惩罚）。
 与 SAC-OS 对比训练阶段的主网交易功率 trade。
-注意：本实验使用 env/microgrid_for_sac_without_scaling.py 环境，要求 CSV 含 datetime 列（合成数据已含）。
+注意：本实验使用 env/microgrid_for_sac_without_scaling.py 环境，要求 CSV 含 datetime 列（数据文件已含）。
 用法：
     python runners/run_sac_without_scaling.py                 # 500 轮
     python runners/run_sac_without_scaling.py --episodes 40   # 冒烟
