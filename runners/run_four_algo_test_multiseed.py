@@ -113,8 +113,7 @@ def plot_three(daily, out_path, smooth_window=31):
     ]
     fig, axes = plt.subplots(3, 1, figsize=(7.5, 9.0),
                              dpi=300, sharex=True)
-    legend_locs = ["upper right", "lower left", "upper right"]
-    for ax, (metric, ylabel), legend_loc in zip(axes, specs, legend_locs):
+    for ax, (metric, ylabel) in zip(axes, specs):
         for algo in PLOT_ALGOS:
             curves = []
             for seed in sorted(daily[algo].keys()):
@@ -127,10 +126,12 @@ def plot_three(daily, out_path, smooth_window=31):
         ax.set_ylabel(ylabel, fontsize=20)
         ax.tick_params(labelsize=16)
         ax.grid(alpha=0.2)
-        ax.legend(fontsize=15, framealpha=0.95, loc=legend_loc)
         ax.margins(x=0.01)
     axes[-1].set_xlabel("Test day", fontsize=20)
-    plt.tight_layout(h_pad=3.5)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=4,
+               bbox_to_anchor=(0.5, 0.995), fontsize=15, frameon=False)
+    plt.tight_layout(h_pad=3.5, rect=(0, 0, 1, 0.94))
     plt.savefig(out_path, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
