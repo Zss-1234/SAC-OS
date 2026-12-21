@@ -111,7 +111,7 @@ def plot_three(daily, out_path, smooth_window=31):
         ("cost", "Operational cost"),
         ("trade_abs", "Sum of absolute traded power"),
     ]
-    fig, axes = plt.subplots(3, 1, figsize=(7.5, 9.0),
+    fig, axes = plt.subplots(3, 1, figsize=(7.5, 10.0),
                              dpi=300, sharex=True)
     for ax, (metric, ylabel) in zip(axes, specs):
         for algo in PLOT_ALGOS:
@@ -129,9 +129,10 @@ def plot_three(daily, out_path, smooth_window=31):
         ax.margins(x=0.01)
     axes[-1].set_xlabel("Test day", fontsize=20)
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=4,
-               bbox_to_anchor=(0.5, 0.995), fontsize=15, frameon=False)
-    plt.tight_layout(h_pad=3.5, rect=(0, 0, 1, 0.94))
+    fig.legend(handles, labels, loc="upper right", ncol=1,
+               bbox_to_anchor=(0.99, 0.995), fontsize=16,
+               frameon=True, framealpha=0.95)
+    plt.tight_layout(h_pad=3.5, rect=(0, 0, 1, 0.84))
     plt.savefig(out_path, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
